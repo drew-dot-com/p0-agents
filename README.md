@@ -13,7 +13,8 @@ p0-agents/
 │   │   ├── page.tsx        # Landing page
 │   │   └── api/
 │   │       ├── banks/      # Lightweight bank proxy
-│   │       └── strategies/ # Strategy proxy
+│   │       ├── strategies/ # Strategy proxy
+│   │       └── wallet/     # Wallet holdings proxy
 │   ├── components/         # React components (Header, Hero, Features, etc.)
 │   └── styles/globals.css  # Tailwind v4 theme + custom styles
 └── public/                 # Static assets (fonts, images, lottie)
@@ -34,17 +35,18 @@ The skill is designed for agentic coding tools (Claude Code, Cursor, Windsurf,
 etc.) and can be installed with:
 
 ```bash
-npx skills add 0dotxyz/skill
+npx skills add 0dotxyz/p0-agents
 ```
 
 ### API Endpoints
 
-| Endpoint              | Description                                                                |
-| --------------------- | -------------------------------------------------------------------------- |
-| `GET /api/banks`      | Proxies upstream bank data, strips to 9 fields, pre-computes `deposit_apy` |
-| `GET /api/strategies` | Returns pre-computed rate-arb and loop strategies                          |
+| Endpoint                   | Description                                                                |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `GET /api/banks`           | Proxies upstream bank data, strips to 9 fields, pre-computes `deposit_apy` |
+| `GET /api/strategies`      | Returns pre-computed rate-arb and loop strategies                          |
+| `GET /api/wallet/:address` | Returns token holdings + USD values for a Solana wallet                    |
 
-Both endpoints are cached (2 min) and rate-limited via Vercel Firewall.
+All endpoints are cached (2 min) and rate-limited via Vercel Firewall.
 
 ## Getting Started
 
